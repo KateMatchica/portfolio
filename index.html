@@ -20,6 +20,8 @@
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
+       <!-- Theme Toggle Button -->
+      <button id="theme-toggle" aria-label="Toggle Dark/Light Mode">🌙</button>
     </div>
   </header>
 
@@ -42,10 +44,11 @@
     </section>
 
     <!-- About Section -->
+
     <section id="about" class="section" aria-labelledby="about-title">
       <div class="container">
         <h2 id="about-title">About</h2>
-        <p>
+        <p id="about-text" contenteditable="false">
           I am a beginner web developer focused on clean, accessible interfaces. I enjoy CSS layout, semantic HTML, and learning by building.
         </p>
         <p>
@@ -53,6 +56,7 @@
           <a href="#contact">email</a> or see my code on 
           <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>.
         </p>
+        <button id="edit-about" class="btn-outline">Edit</button>
       </div>
     </section>
 
@@ -82,8 +86,28 @@
   </main>
 
   <footer class="site-footer">
-    &copy; <span id="year">2025</span> Your Name · Built with HTML &amp; CSS
+    &copy; <span id="year">2025</span> Portfolio · Built with HTML &amp; CSS
   </footer>
+  <script>
+  // Theme Toggle
+  const toggleBtn = document.getElementById('theme-toggle');
+  toggleBtn.addEventListener('click', () => {
+    document.body.classList.toggle('light-mode');
+    toggleBtn.textContent = document.body.classList.contains('light-mode') ? '☀️' : '🌙';
+  });
+
+  // Editable About Section
+  const editBtn = document.getElementById('edit-about');
+  const aboutText = document.getElementById('about-text');
+
+  editBtn.addEventListener('click', () => {
+    const editable = aboutText.getAttribute('contenteditable') === 'true';
+    aboutText.setAttribute('contenteditable', !editable);
+    editBtn.textContent = editable ? 'Edit' : 'Save';
+    if (editable) alert('Changes saved!');
+  });
+</script>
+
 </body>
 </html>
 

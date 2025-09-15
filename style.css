@@ -234,3 +234,33 @@ a:hover {
     grid-template-columns: 1fr;
   }
 }
+
+/* Theme Toggle Button */
+#theme-toggle {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: var(--text);
+  margin-left: 1rem;
+}
+
+/* Light Mode Variables */
+body.light-mode {
+  --bg: #ffffff;
+  --panel: #f3f4f6;
+  --text: #111827;
+  --muted: #374151;
+  background: #ffffff;
+  color: var(--text);
+}
+
+body.light-mode .site-header {
+  background: rgba(255, 255, 255, 0.8);
+  border-bottom: 1px solid #d1d5db;
+}
+
+body.light-mode .chips li {
+  background: #f3f4f6;
+  border: 1px solid #d1d5db;
+}
